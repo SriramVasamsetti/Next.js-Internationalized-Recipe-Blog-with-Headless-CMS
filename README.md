@@ -1,369 +1,433 @@
-Next.js Internationalized Recipe Blog with Headless CMS
 
-Overview
+## Next.js Internationalized Recipe Blog with Headless CMS
 
-This project is a multi-language recipe blog built using Next.js and Contentful as a headless CMS.
-It demonstrates modern frontend best practices including:
+This project is a multi-language recipe blog built using **Next.js** and a **headless CMS (Contentful)**. The application demonstrates modern frontend architecture for content-driven websites with support for internationalization, static site generation, SEO features, and containerized deployment using Docker.
 
-Internationalization (i18n)
+The goal of this project is to build a performant and scalable blog that can deliver recipe content in multiple languages while maintaining fast load times and good SEO practices.
 
-Static Site Generation (SSG)
-
-Dynamic routing with localized content
-
-Client-side search and filtering
-
-SEO features such as sitemap generation
-
-Containerization using Docker and Docker Compose
-
-
-The application is designed to be performant, SEO-friendly, and globally accessible.
-
+The application uses **Next.js rendering strategies such as Static Site Generation (SSG)** for optimal performance and integrates with **Contentful** to fetch recipe content through APIs.
 
 ---
 
-Tech Stack
+# Project Overview
 
-Framework: Next.js
+The application allows users to browse and view recipes from a headless CMS. It supports three languages:
 
-CMS: Contentful (Headless CMS)
+* English (default)
+* Spanish
+* French
 
-Internationalization: next-i18next
+The website includes:
 
-Styling: Tailwind CSS
+* Featured recipes on the homepage
+* A full recipes listing page
+* Individual recipe pages with complete details
+* Client-side search and filtering
+* Multi-language support
+* SEO optimization
+* Social sharing functionality
+* Dockerized deployment
 
-Image Optimization: Next.js Image component
-
-Containerization: Docker & Docker Compose
-
-SEO: Sitemap generation, meta tags
-
-Deployment-ready: Fully containerized
-
-
-
----
-
-Features
-
-1. Internationalization (i18n)
-
-Supported locales: English (en), Spanish (es), French (fr)
-
-Default locale: English
-
-Language switcher available on all pages
-
-Locale-aware routing (e.g. /en/recipes/slug, /es/recipes/slug)
-
-UI text translated using next-i18next
-
-CMS content fetched per locale
-
-
-> Important Note (Contentful Limitation):
-Contentful’s free plan supports only two active locales.
-In this project:
-
-English (en) and Spanish (es) content are fully localized and fetched from Contentful.
-
-French (fr) is supported at the application level (routing, UI translations), but CMS content for French is not available unless the Contentful plan is upgraded.
-
-To support more than two CMS locales, a paid Contentful plan is required.
-
-
-
-
+Content is managed in **Contentful**, which allows recipes and other information to be stored separately from the frontend application.
 
 ---
 
-2. Homepage – Featured Recipes
+# Tech Stack
 
-Route: /
+**Frontend Framework**
 
-Statically generated using getStaticProps
+* Next.js
 
-Displays featured recipes marked with isFeatured = true in Contentful
+**Language & Libraries**
 
-Includes required test IDs:
+* React
+* next-i18next
+* react-i18next
+* i18next
 
-data-testid="featured-recipes"
+**Headless CMS**
 
-data-testid="recipe-card"
+* Contentful
 
+**Styling**
 
+* Tailwind CSS
 
+**Content Rendering**
 
----
+* Contentful Rich Text Renderer
 
-3. Recipes Listing Page
+**Deployment**
 
-Route: /recipes
-
-Displays all recipes
-
-Client-side functionality:
-
-Search by recipe title
-
-Filter by category
-
-
-Required test IDs implemented:
-
-data-testid="search-input"
-
-data-testid="category-filter"
-
-data-testid="recipe-card"
-
-
-
+* Docker
+* Docker Compose
 
 ---
 
-4. Recipe Detail Pages
+# Project Structure
 
-Route: /recipes/[slug]
-
-Generated using getStaticPaths and getStaticProps
-
-Fully localized content per locale
-
-Displays:
-
-Title
-
-Ingredients
-
-Instructions
-
-Featured image
-
-Cooking time and difficulty 
-
-
-
-Required test IDs:
-
-data-testid="recipe-title"
-
-data-testid="recipe-ingredients"
-
-data-testid="recipe-instructions"
-
-
-
----
-
-5. Social Sharing
-
-Twitter sharing button included on recipe detail pages
-
-Uses Twitter Web Intent URL
-
-Correctly URL-encoded page URL
-
-Localized button label using translations
-
-Required test ID:
-
-data-testid="social-share-twitter"
-
-
-
+```
+recipe-blog
+│
+├── pages
+│   ├── api
+│   │   ├── health.js
+│   │   └── hello.js
+│   ├── recipes
+│   │   ├── [slug].js
+│   │   └── index.js
+│   ├── blog
+│   │   └── [slug].js
+│   ├── sitemap.xml.js
+│   ├── _app.js
+│   ├── _document.js
+│   └── index.js
+│
+├── lib
+│   └── contentful.js
+│
+├── public
+│   └── locales
+│       ├── en
+│       ├── es
+│       └── fr
+│
+├── styles
+│   └── globals.css
+│
+├── Dockerfile
+├── docker-compose.yml
+├── next.config.mjs
+├── next-i18next.config.js
+├── package.json
+└── .env.example
+```
 
 ---
 
-6. Newsletter Subscription Form
+# Headless CMS Integration
 
-Frontend-only implementation (no backend)
+The project uses **Contentful** as the headless CMS.
 
-Includes validation and success/error states
+The CMS stores recipe data such as:
 
-Required test IDs:
+* Recipe title
+* Slug
+* Description
+* Ingredients
+* Instructions
+* Images
+* Categories
+* Tags
+* Cooking time
+* Difficulty
 
-data-testid="newsletter-form"
+The Contentful API is accessed through helper functions located in:
 
-data-testid="newsletter-email"
+```
+/lib/contentful.js
+```
 
-data-testid="newsletter-submit"
+These functions are used inside Next.js data fetching methods such as:
 
-data-testid="newsletter-error"
+* `getStaticProps`
+* `getStaticPaths`
 
-data-testid="newsletter-success"
-
-
-
-
----
-
-7. Image Optimization
-
-All primary images rendered using next/image
-
-Automatically optimized with srcset
-
-Improves performance and Core Web Vitals
-
-
+to retrieve content from the CMS during build time.
 
 ---
 
-8. Sitemap Generation
+# Internationalization (i18n)
 
-Publicly accessible sitemap at /sitemap.xml
+The project supports **three languages**:
 
-Includes:
+* English (`en`)
+* Spanish (`es`)
+* French (`fr`)
 
-Homepage
+Internationalization is implemented using:
 
-Recipes list page
+```
+next-i18next
+react-i18next
+```
 
-All individual recipe pages
+Configuration files:
 
+```
+next-i18next.config.js
+next.config.mjs
+```
 
-Each page has entries for all supported locales (en, es, fr)
+Translation files are stored in:
 
-Generated at build time
+```
+public/locales
+```
 
+Structure:
 
+```
+public/locales/en/common.json
+public/locales/es/common.json
+public/locales/fr/common.json
+```
+
+Each file contains translations for UI elements such as search placeholders and headings.
+
+Next.js automatically handles locale routing so pages can be accessed as:
+
+```
+/en/recipes/example
+/es/recipes/example
+/fr/recipes/example
+```
 
 ---
 
-9. Print-Friendly Layout
+# Rendering Strategy
 
-Uses CSS @media print
+The application uses **Static Site Generation (SSG)** for better performance and SEO.
 
-Hides non-essential UI elements when printing:
+### Homepage
 
-Navigation
+The homepage (`/`) is generated using `getStaticProps` and displays **featured recipes** fetched from the CMS.
 
-Footer
+### Recipe Pages
 
-Comments section (if present)
+Dynamic recipe pages are implemented using:
 
+```
+pages/recipes/[slug].js
+```
 
+These pages use:
 
+* `getStaticPaths` to generate routes for each recipe
+* `getStaticProps` to fetch recipe data
+
+Each recipe page displays:
+
+* Recipe title
+* Ingredients
+* Instructions
+* Images
+* Additional recipe details
 
 ---
 
-Environment Variables
+# Recipe Listing Page
 
+The `/recipes` page lists all available recipes.
+
+This page includes **client-side functionality** for:
+
+### Search
+
+Users can search recipes by title using a text input.
+
+### Category Filtering
+
+Recipes can be filtered using a dropdown based on category.
+
+Both features operate on the client side after the recipes are initially loaded.
+
+---
+
+# Social Sharing
+
+Recipe pages include a **Twitter sharing button**.
+
+The share link uses the Twitter Web Intent API:
+
+```
+https://twitter.com/intent/tweet
+```
+
+The shared link automatically includes the current recipe URL.
+
+---
+
+# SEO and Sitemap
+
+The application includes SEO-friendly features.
+
+A sitemap is generated using a Next.js route:
+
+```
+/pages/sitemap.xml.js
+```
+
+The sitemap includes:
+
+* Homepage
+* Recipe listing page
+* Individual recipe pages
+* URLs for all supported languages
+
+This helps search engines discover all content across different locales.
+
+---
+
+# Image Optimization
+
+Recipe images are rendered using the **Next.js Image component**.
+
+Benefits include:
+
+* Automatic image optimization
+* Responsive loading
+* Improved performance
+
+---
+
+# Newsletter Form
+
+The project includes a simple newsletter form with:
+
+* Email validation
+* Error message for invalid emails
+* Success message for valid submissions
+
+This feature only implements frontend validation and does not connect to a backend service.
+
+---
+
+# Print Friendly Layout
+
+Recipe pages include **print styles**.
+
+When printing a recipe:
+
+* Navigation
+* Footer
+* Comments
+
+are hidden using CSS `@media print`.
+
+This allows the recipe content to be printed cleanly.
+
+---
+
+# Docker Setup
+
+The application is fully containerized using Docker.
+
+### Dockerfile
+
+The Dockerfile builds and runs the Next.js application inside a Node.js container.
+
+It performs the following steps:
+
+1. Installs dependencies
+2. Builds the Next.js project
+3. Runs the production server
+
+---
+
+### Docker Compose
+
+`docker-compose.yml` defines the service used to run the application.
+
+Service:
+
+```
+app
+```
+
+Features:
+
+* Builds from the Dockerfile
+* Maps port `3000`
+* Loads environment variables
+* Includes a **health check**
+
+Health check endpoint:
+
+```
+/api/health
+```
+
+---
+
+# Environment Variables
+
+Environment variables are defined in:
+
+```
 .env.example
+```
 
+Example variables:
+
+```
 CMS_PROVIDER="contentful"
+
 CONTENTFUL_SPACE_ID="your_space_id_here"
 CONTENTFUL_ACCESS_TOKEN="your_delivery_api_token_here"
-CONTENTFUL_PREVIEW_ACCESS_TOKEN="your_preview_api_token_here"
+CONTENTFUL_PREVIEW_ACCESS_TOKEN="your_preview_token_here"
 CONTENTFUL_PREVIEW_SECRET="your_preview_secret_here"
+
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-.env.example documents all required variables
+These variables configure the connection to the Contentful CMS.
 
-No secrets are committed
-
-.env.local is used for local development and is not committed
-
-
+The `.env.local` file should be created locally but **must not be committed to the repository**.
 
 ---
 
-Docker Setup
+# Running the Project
 
-Requirements
+### 1. Clone the repository
 
-Docker
+```
+git clone <repository-url>
+cd recipe-blog
+```
 
-Docker Compose
+### 2. Create environment variables
 
+Copy the example file:
 
-Running the Application
+```
+cp .env.example .env.local
+```
 
-docker-compose up --build -d
+Fill in the Contentful credentials.
 
-Verification Steps
+---
 
-1. The application starts on port 3000
+### 3. Run using Docker
 
+Build and start the application:
 
-2. Container health check passes
+```
+docker-compose up --build
+```
 
+The application will be available at:
 
-3. Application accessible at:
-
+```
 http://localhost:3000
-
-
-
+```
 
 ---
 
-Project Structure
+# Health Check Endpoint
 
-/pages
-  /recipes
-    [slug].js
-  index.js
-/components
-/public/locales
-  /en/common.json
-  /es/common.json
-  /fr/common.json
-/styles
-/docker-compose.yml
-/Dockerfile
-/.env.example
-/next.config.js
-/next-i18next.config.js
-/package.json
-/README.md
+The project includes a health check API route:
 
+```
+/api/health
+```
+
+This endpoint is used by Docker to verify that the application is running correctly.
 
 ---
 
-Error Handling
+# Conclusion
 
-CMS fetch errors handled gracefully
+This project demonstrates how a modern content-driven website can be built using Next.js and a headless CMS. By combining static site generation, internationalization, and containerized deployment, the application provides a scalable and performant solution for multi-language content platforms.
 
-Non-existent recipes return a 404 page using notFound: true
-
-Safe fallbacks for missing optional content
-
-
-
----
-
-Limitations & Known Issues
-
-Contentful free plan limits CMS localization to two languages
-
-French CMS content requires a paid Contentful plan
-
-Newsletter form does not persist data (frontend-only by design)
-
-
-
----
-
-Conclusion
-
-This project fulfills all core requirements of the assignment, including:
-
-Internationalization
-
-Static site generation
-
-SEO optimization
-
-CMS integration
-
-Docker-based deployment
-
-Clean, maintainable architecture
-
-
-It is production-ready, extensible, and adheres strictly to modern Next.js best practices.
-
-
+The architecture keeps content management separate from the frontend, making the system easier to maintain and extend in the future.
